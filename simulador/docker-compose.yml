@@ -17,11 +17,12 @@ services:
       - fiware-network
 
   # ==========================================
-  # 2. ORION CONTEXT BROKER
+  # 2. ORION-LD - CONTEXT BROKER NGSI-LD
   # ==========================================
-  orion:
-    image: fiware/orion:3.10.0
-    container_name: fiware-orion
+  orion-ld:
+    image: quay.io/fiware/orion-ld:1.13.0
+    container_name: fiware-orion-ld
+    hostname: orion-ld
     restart: unless-stopped
     depends_on:
       - mongo-db
@@ -32,7 +33,21 @@ services:
       - fiware-network
 
   # ==========================================
-  # 3. BROKER MQTT - MOSQUITTO
+  # 3. SERVIDOR DO CONTEXTO JSON-LD
+  # ==========================================
+  context-provider:
+    image: nginx:alpine
+    container_name: context-provider
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./config/context:/usr/share/nginx/html:ro
+    networks:
+      - fiware-network
+
+  # ==========================================
+  # 4. BROKER MQTT - MOSQUITTO
   # ==========================================
   mosquitto:
     image: eclipse-mosquitto:2
@@ -48,46 +63,52 @@ services:
       - fiware-network
 
   # ==========================================
-  # 4. FIWARE IOT AGENT JSON + MQTT
+  # 5. FIWARE IOT AGENT JSON + MQTT
   # ==========================================
   iot-agent:
     image: quay.io/fiware/iotagent-json:latest
     container_name: fiware-iot-agent
+    hostname: iot-agent
     restart: unless-stopped
     depends_on:
       - mongo-db
-      - orion
+      - orion-ld
       - mosquitto
+      - context-provider
     ports:
       - "4041:4041"
       - "7896:7896"
     environment:
-      IOTA_CB_HOST: orion
+      IOTA_CB_HOST: orion-ld
       IOTA_CB_PORT: 1026
       IOTA_NORTH_PORT: 4041
 
       IOTA_REGISTRY_TYPE: mongodb
       IOTA_LOG_LEVEL: DEBUG
       IOTA_TIMESTAMP: "true"
-      IOTA_CB_NGSI_VERSION: v2
+      IOTA_CB_NGSI_VERSION: ld
       IOTA_AUTOCAST: "true"
 
-      IOTA_MONGO_HOST: mongo-db
-      IOTA_MONGO_PORT: 27017
-      IOTA_MONGO_DB: iotagentjson
+      IOTA_MONGO_URI: mongodb://mongo-db:27017/iotagentjson
 
       IOTA_HTTP_PORT: 7896
       IOTA_PROVIDER_URL: http://iot-agent:4041
 
+      IOTA_JSON_LD_CONTEXT: http://context-provider/user-context.jsonld
+
       IOTA_MQTT_HOST: mosquitto
       IOTA_MQTT_PORT: 1883
       IOTA_MQTT_QOS: 1
+      IOTA_DEFAULT_TRANSPORT: MQTT
+
+      IOTA_FALLBACK_TENANT: openiot
+      IOTA_MULTI_CORE: "true"
 
     networks:
       - fiware-network
 
   # ==========================================
-  # 5. CRATEDB - HISTORICO DE TEMPERATURAS
+  # 6. CRATEDB - HISTORICO DE TEMPERATURAS
   # ==========================================
   crate-db:
     image: crate:5.7.6
@@ -109,7 +130,7 @@ services:
       - fiware-network
 
   # ==========================================
-  # 6. QUANTUMLEAP
+  # 7. QUANTUMLEAP - HISTORICO TEMPORAL
   # ==========================================
   quantumleap:
     image: smartsdk/quantumleap:latest
@@ -117,7 +138,6 @@ services:
     restart: unless-stopped
     depends_on:
       - crate-db
-      - orion
     ports:
       - "8668:8668"
     environment:
@@ -126,7 +146,7 @@ services:
       - fiware-network
 
   # ==========================================
-  # 7. DRACO - INTEGRACAO DE DADOS
+  # 8. DRACO - INTEGRACAO DE DADOS
   # ==========================================
   draco:
     image: ging/fiware-draco:latest
@@ -139,7 +159,7 @@ services:
       - fiware-network
 
   # ==========================================
-  # 8. GRAFANA - DASHBOARD
+  # 9. GRAFANA - DASHBOARD
   # ==========================================
   grafana:
     image: grafana/grafana:latest
