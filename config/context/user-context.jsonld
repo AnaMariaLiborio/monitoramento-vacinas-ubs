@@ -1,0 +1,67 @@
+
+{
+  "@context": {
+    "@version": 1.1,
+
+    "UBS": "https://schema.org/MedicalClinic",
+    "Refrigerador": "https://schema.org/Product",
+    "VaccineStock": "https://schema.org/InventoryLevel",
+
+    "nome": "https://schema.org/name",
+    "municipio": "https://schema.org/addressLocality",
+    "distritoSanitario": "https://schema.org/department",
+
+    "location": {
+      "@id": "https://uri.etsi.org/ngsi-ld/location",
+      "@type": "@id"
+    },
+
+    "temperatura": {
+      "@id": "https://schema.org/temperature",
+      "@type": "https://schema.org/Number"
+    },
+
+    "umidade": {
+      "@id": "https://schema.org/QuantitativeValue",
+      "@type": "@id"
+    },
+
+    "status": "https://schema.org/itemCondition",
+    "identificador": "https://schema.org/identifier",
+
+    "ubs": {
+      "@id": "https://schema.org/containedInPlace",
+      "@type": "@id"
+    },
+
+    "ubsId": {
+      "@id": "https://schema.org/containedInPlace",
+      "@type": "@id"
+    },
+
+    "vacina": "https://schema.org/name",
+    "codigoVacina": "https://schema.org/identifier",
+
+    "quantidadeDisponivel": {
+      "@id": "https://schema.org/QuantitativeValue",
+      "@type": "@id"
+    },
+
+    "ultimaAtualizacao": {
+      "@id": "https://schema.org/dateModified",
+      "@type": "https://www.w3.org/2001/XMLSchema#dateTime"
+    },
+
+    "refrigeradores": {
+      "@id": "https://schema.org/hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+
+    "estoques": {
+      "@id": "https://schema.org/hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    }
+  }
+}
