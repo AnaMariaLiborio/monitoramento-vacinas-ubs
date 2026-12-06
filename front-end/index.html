@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Saúde | Prefeitura de Natal</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet: será utilizado posteriormente para o mapa interativo -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <div class="top-bar">
+        Prefeitura de Natal
+        <span>Secretaria Municipal de Saúde</span>
+    </div>
+
+    <header class="header">
+        <a href="#inicio" class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <strong>VIVA SAÚDE</strong>
+                <small>Vacinação perto de você</small>
+            </div>
+        </a>
+
+        <nav class="navigation">
+            <a href="#vacinas">Vacinas</a>
+            <a href="#unidades">Unidades de saúde</a>
+            <a href="#ajuda">Central de ajuda</a>
+            <a href="#colabore">Colabore</a>
+        </nav>
+
+        <a href="#ajuda" class="header-button">Precisa de ajuda?</a>
+    </header>
+
+
+    <!-- APRESENTAÇÃO -->
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+            <span class="tag">SAÚDE PÚBLICA • NATAL/RN</span>
+
+            <h1>
+                Encontre sua vacina.
+                <span>Cuide de quem você ama.</span>
+            </h1>
+
+            <p>
+                Consulte a disponibilidade de vacinas nas Unidades Básicas
+                de Saúde, encontre a unidade mais próxima e tenha acesso
+                a informações importantes sobre vacinação.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#vacinas" class="button button-white">
+                    Consultar vacinas →
+                </a>
+
+                <a href="#unidades" class="button button-outline">
+                    Encontrar uma UBS
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="decoration-icon">✚</div>
+            <h3>Saúde mais perto de você.</h3>
+            <p>
+                Informação, cuidado e facilidade no acesso
+                aos serviços de vacinação.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- ACESSO RÁPIDO -->
+    <section class="quick-access">
+
+        <a href="#vacinas" class="quick-card">
+            <div class="quick-icon green">▣</div>
+            <div>
+                <strong>Consultar vacinas</strong>
+                <small>Veja as vacinas disponíveis</small>
+            </div>
+            <span>›</span>
+        </a>
+
+        <a href="#unidades" class="quick-card">
+            <div class="quick-icon blue">⌖</div>
+            <div>
+                <strong>Encontrar uma UBS</strong>
+                <small>Localize unidades próximas</small>
+            </div>
+            <span>›</span>
+        </a>
+
+        <a href="#ajuda" class="quick-card">
+            <div class="quick-icon yellow">?</div>
+            <div>
+                <strong>Central de ajuda</strong>
+                <small>Tire suas dúvidas</small>
+            </div>
+            <span>›</span>
+        </a>
+
+        <a href="#colabore" class="quick-card">
+            <div class="quick-icon purple">♡</div>
+            <div>
+                <strong>Colabore</strong>
+                <small>Ajude a melhorar o serviço</small>
+            </div>
+            <span>›</span>
+        </a>
+
+    </section>
+
+
+    <!-- VACINAS -->
+    <section class="section" id="vacinas">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">CONSULTA DE DISPONIBILIDADE</span>
+                <h2>Vacinas nas unidades de saúde</h2>
+                <p>
+                    Consulte quais vacinas estão disponíveis em cada
+                    unidade de saúde de Natal.
+                </p>
+            </div>
+
+            <span class="status-label">● Consulta demonstrativa</span>
+        </div>
+
+        <div class="search-area">
+
+            <div class="input-group">
+                <label for="vaccine">Qual vacina você procura?</label>
+                <select id="vaccine">
+                    <option>Todas as vacinas</option>
+                    <option>Febre Amarela</option>
+                    <option>Influenza</option>
+                    <option>Hepatite B</option>
+                    <option>Tríplice Viral</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="unit">Pesquisar unidade</label>
+                <input type="text" id="unit"
+                       placeholder="Ex.: UBS Mirassol">
+            </div>
+
+            <button class="button button-green" type="button">
+                Buscar vacinas
+            </button>
+
+        </div>
+
+        <div class="information-warning">
+            <strong>Importante:</strong>
+            a disponibilidade pode mudar ao longo do dia.
+            Confirme as informações com a unidade antes de se deslocar.
+        </div>
+
+        <div class="vaccine-grid">
+
+            <article class="vaccine-card">
+                <div class="unit-heading">
+                    <div>
+                        <h3>UBS Mirassol</h3>
+                        <small>Distrito Sanitário Sul</small>
+                    </div>
+                    <span class="available">Disponível</span>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Febre Amarela</span>
+                    <strong>35 doses</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Influenza</span>
+                    <strong class="unavailable">Indisponível</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Tríplice Viral</span>
+                    <strong>14 doses</strong>
+                </div>
+
+                <a href="#unidades" class="card-link">Ver localização →</a>
+            </article>
+
+
+            <article class="vaccine-card">
+                <div class="unit-heading">
+                    <div>
+                        <h3>UBS Candelária</h3>
+                        <small>Distrito Sanitário Sul</small>
+                    </div>
+                    <span class="available">Disponível</span>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Febre Amarela</span>
+                    <strong>25 doses</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Influenza</span>
+                    <strong class="unavailable">Indisponível</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Hepatite B</span>
+                    <strong>18 doses</strong>
+                </div>
+
+                <a href="#unidades" class="card-link">Ver localização →</a>
+            </article>
+
+
+            <article class="vaccine-card">
+                <div class="unit-heading">
+                    <div>
+                        <h3>UBS Satélite</h3>
+                        <small>Distrito Sanitário Sul</small>
+                    </div>
+                    <span class="available">Disponível</span>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Febre Amarela</span>
+                    <strong class="unavailable">Indisponível</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Influenza</span>
+                    <strong>30 doses</strong>
+                </div>
+
+                <div class="vaccine-item">
+                    <span>Tríplice Viral</span>
+                    <strong>12 doses</strong>
+                </div>
+
+                <a href="#unidades" class="card-link">Ver localização →</a>
+            </article>
+
+        </div>
+
+        <p class="disclaimer">
+            * Quantidades meramente ilustrativas para demonstração do projeto.
+        </p>
+
+    </section>
+
+
+    <!-- MAPA -->
+    <section class="map-section" id="unidades">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">LOCALIZAÇÃO DAS UNIDADES</span>
+                <h2>Encontre uma UBS perto de você</h2>
+                <p>
+                    Visualize as unidades de saúde e encontre o caminho
+                    até a unidade desejada.
+                </p>
+            </div>
+        </div>
+
+        <div class="map-content">
+
+            <div class="map-information">
+
+                <div class="map-search">
+                    <label for="location-search">Pesquisar localização</label>
+                    <input type="text" id="location-search"
+                           placeholder="Digite seu bairro ou endereço">
+                    <button class="button button-green" type="button">
+                        Encontrar UBS próximas
+                    </button>
+                </div>
+
+                <div class="location-box">
+                    <div class="location-icon">⌖</div>
+                    <div>
+                        <strong>Use sua localização</strong>
+                        <p>
+                            Permita o acesso ao GPS para encontrar
+                            as unidades mais próximas de você.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>Unidades de saúde</h3>
+
+                <div class="map-unit">
+                    <strong>UBS Mirassol</strong>
+                    <small>Distrito Sanitário Sul</small>
+                    <span>Ver unidade →</span>
+                </div>
+
+                <div class="map-unit">
+                    <strong>UBS Candelária</strong>
+                    <small>Distrito Sanitário Sul</small>
+                    <span>Ver unidade →</span>
+                </div>
+
+                <div class="map-unit">
+                    <strong>UBS Satélite</strong>
+                    <small>Distrito Sanitário Sul</small>
+                    <span>Ver unidade →</span>
+                </div>
+
+            </div>
+
+            <div class="map-placeholder">
+                <div class="map-message">
+                    <div class="map-symbol">⌖</div>
+                    <h3>Mapa das Unidades Básicas de Saúde</h3>
+                    <p>
+                        O mapa interativo será exibido aqui,
+                        com os marcadores das UBS e sua localização.
+                    </p>
+                    <small>Integração futura com Leaflet e OpenStreetMap</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CENTRAL DE AJUDA -->
+    <section class="section" id="ajuda">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">INFORMAÇÃO E ORIENTAÇÃO</span>
+                <h2>Central de ajuda</h2>
+                <p>
+                    Conheça as vacinas, entenda sua importância
+                    e encontre respostas para as dúvidas mais comuns.
+                </p>
+            </div>
+        </div>
+
+        <div class="help-grid">
+
+            <div class="help-intro">
+                <div class="help-question">?</div>
+                <h3>Tem alguma dúvida?</h3>
+                <p>
+                    Estamos aqui para facilitar seu acesso
+                    à informação sobre vacinação.
+                </p>
+                <a href="#vaccine-information">Conhecer as vacinas →</a>
+            </div>
+
+            <div class="faq">
+
+                <details>
+                    <summary>Quem pode receber uma vacina?</summary>
+                    <p>
+                        A indicação depende da idade, do histórico
+                        vacinal e das condições de saúde. A equipe
+                        da UBS pode orientar sobre as doses indicadas.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>O que devo levar para me vacinar?</summary>
+                    <p>
+                        Quando possível, leve documento de identificação,
+                        Cartão do SUS e caderneta de vacinação.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Como sei se preciso de outra dose?</summary>
+                    <p>
+                        Leve sua caderneta de vacinação à unidade.
+                        A equipe verificará seu histórico e orientará
+                        sobre as doses necessárias.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Posso me vacinar se estiver doente?</summary>
+                    <p>
+                        Informe seus sintomas à equipe de vacinação.
+                        A avaliação depende do quadro apresentado
+                        e da vacina indicada.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>As quantidades exibidas são garantidas?</summary>
+                    <p>
+                        Não. O estoque pode mudar. Entre em contato
+                        com a unidade antes de se deslocar.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMAÇÕES SOBRE VACINAS -->
+        <div class="vaccine-information" id="vaccine-information">
+
+            <h3>Conheça as vacinas</h3>
+
+            <p>
+                Saiba um pouco mais sobre a finalidade de cada vacina.
+                Para recomendações individuais, procure um profissional
+                de saúde.
+            </p>
+
+            <div class="information-grid">
+
+                <article class="information-card">
+                    <div class="information-icon">✚</div>
+                    <h4>Febre Amarela</h4>
+                    <p>
+                        Ajuda a proteger contra a febre amarela,
+                        doença viral transmitida por mosquitos.
+                    </p>
+                    <span>Informações sobre prevenção</span>
+                </article>
+
+                <article class="information-card">
+                    <div class="information-icon">✚</div>
+                    <h4>Influenza</h4>
+                    <p>
+                        Ajuda a prevenir a gripe e reduzir o risco
+                        de complicações causadas pelo vírus influenza.
+                    </p>
+                    <span>Informações sobre prevenção</span>
+                </article>
+
+                <article class="information-card">
+                    <div class="information-icon">✚</div>
+                    <h4>Hepatite B</h4>
+                    <p>
+                        Protege contra a infecção pelo vírus
+                        da hepatite B, que pode afetar o fígado.
+                    </p>
+                    <span>Informações sobre prevenção</span>
+                </article>
+
+                <article class="information-card">
+                    <div class="information-icon">✚</div>
+                    <h4>Tríplice Viral</h4>
+                    <p>
+                        Protege contra sarampo, caxumba e rubéola.
+                    </p>
+                    <span>Informações sobre prevenção</span>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COLABORAÇÃO -->
+    <section class="collaboration-section" id="colabore">
+
+        <div class="collaboration-text">
+            <span class="tag">PARTICIPAÇÃO DA POPULAÇÃO</span>
+
+            <h2>
+                Sua participação ajuda a melhorar
+                a saúde da nossa cidade.
+            </h2>
+
+            <p>
+                Encontrou falta de vacina, informações incorretas
+                ou algum problema em uma unidade de saúde?
+                Compartilhe sua experiência.
+            </p>
+
+            <ul>
+                <li>Informe a unidade de saúde.</li>
+                <li>Descreva o problema encontrado.</li>
+                <li>Ajude a melhorar as informações disponíveis.</li>
+            </ul>
+        </div>
+
+
+        <form class="collaboration-form">
+
+            <h3>Enviar uma colaboração</h3>
+            <p>Preencha os campos abaixo para registrar sua contribuição.</p>
+
+            <label for="report-unit">Unidade de saúde</label>
+            <select id="report-unit">
+                <option>Selecione uma UBS</option>
+                <option>UBS Candelária</option>
+                <option>UBS Satélite</option>
+                <option>UBS Mirassol</option>
+                <option>UBS Nova Descoberta</option>
+                <option>UBS Pirangi</option>
+                <option>UBS Jiqui</option>
+                <option>UBS Pitimbu</option>
+                <option>UBS Pajuçara</option>
+                <option>Outra unidade</option>
+            </select>
+
+            <label for="report-type">Tipo de ocorrência</label>
+            <select id="report-type">
+                <option>Selecione uma opção</option>
+                <option>Falta de vacina</option>
+                <option>Informação de estoque incorreta</option>
+                <option>Dificuldade de atendimento</option>
+                <option>Problema na estrutura da UBS</option>
+                <option>Outro assunto</option>
+            </select>
+
+            <label for="report-vaccine">Qual vacina? (se aplicável)</label>
+            <select id="report-vaccine">
+                <option>Não se aplica</option>
+                <option>Febre Amarela</option>
+                <option>Influenza</option>
+                <option>Hepatite B</option>
+                <option>Tríplice Viral</option>
+            </select>
+
+            <label for="description">Descreva o que aconteceu</label>
+            <textarea id="description" rows="4"
+                placeholder="Conte para nós o que aconteceu..."></textarea>
+
+            <p class="privacy-note">
+                Não informe dados pessoais, documentos ou informações
+                médicas de outras pessoas.
+            </p>
+
+            <button type="button" class="button button-green">
+                Enviar contribuição →
+            </button>
+
+            <small class="form-note">
+                Formulário demonstrativo. O envio será habilitado
+                após a integração com o backend.
+            </small>
+
+        </form>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            <div class="logo-icon">✚</div>
+            <strong>VIVA SAÚDE</strong>
+        </div>
+
+        <p>Prefeitura do Natal · Secretaria Municipal de Saúde</p>
+
+        <p class="footer-small">
+            Portal demonstrativo de consulta de vacinação.
+            Este projeto acadêmico utiliza dados simulados e
+            não substitui os canais oficiais de saúde.
+        </p>
+
+    </footer>
+
+</body>
+</html>
